@@ -1,6 +1,9 @@
+import { fileURLToPath , URL } from 'node:url';
+
 import { defineConfig } from 'vite';
 import vue from '@vitejs/plugin-vue';
 import { VitePWA } from 'vite-plugin-pwa';
+import vueDevTools from 'vite-plugin-vue-devtools'
 
 export default defineConfig({
   plugins: [
@@ -82,9 +85,19 @@ export default defineConfig({
             sizes: '512x512',
             type: 'image/png',
             purpose: 'maskable',
-          }, 
+          },
+
         ],
       },
+      devOptions: {
+        enabled: true,
+      },
     }),
+    vueDevTools(),
   ],
+  resolve: {
+    alias: {
+      '@': fileURLToPath(new URL ('./src', import.meta.url)),
+    },
+  },
 });
