@@ -47,7 +47,7 @@ const { tasks, pendingTasks, completedTasks, addTask, toggleTask, removeTask } =
   font-size: 1rem;
   color: #666;
   margin-bottom: 12px;
-  margin-top: 20px;
+  margin-top: 20px; 
 }
 
 .empty-message {
