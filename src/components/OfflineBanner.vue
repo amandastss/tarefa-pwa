@@ -1,15 +1,14 @@
-<script setup>
-import { useOnlineStatus } from '@/composables/useOnlineStatus';
-
-const { isOnline } = useOnlineStatus();
-</script>
 <template>
   <div v-if="!isOnline" class="offline-banner">
     Você está offline. Algumas funcionalidades podem estar indisponíveis.
   </div>
 </template>
 
+<script setup>
+import { useOnlineStatus } from '@/composables/useOnlineStatus';
 
+const { isOnline } = useOnlineStatus();
+</script>
 
 <style scoped>
 .offline-banner {
