@@ -9,7 +9,7 @@ import { ref, onMounted } from 'vue';
 
 const showInstallButton = ref(false);
 let deferredPrompt = null;
-
+ 
 onMounted(() => {
   window.addEventListener('beforeinstallprompt', (event) => {
     // Impede o banner automático do navegador

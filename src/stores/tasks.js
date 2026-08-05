@@ -24,11 +24,11 @@ export const useTasksStore = defineStore('tasks', () => {
     }
   }
 
-  async function addTask(title) {
-    if (!title.trim()) return
+  async function addTask(payload) {
+    if (!payload.title?.trim()) return
     error.value = null
     try {
-      const response = await tasksApi.create(title.trim())
+      const response = await tasksApi.create(payload)
       tasks.value.push(response.data)
     } catch (err) {
       error.value = 'Erro ao adicionar tarefa.'
@@ -61,12 +61,13 @@ export const useTasksStore = defineStore('tasks', () => {
     }
   }
 
-  async function updateTask(id, { title, imgAttachmentKey } = {}) {
+  async function updateTask(id, { title, imgAttachmentKey, location } = {}) {
     if (title !== undefined && !title.trim()) return
     error.value = null
     const payload = {}
     if (title !== undefined) payload.title = title.trim()
     if (imgAttachmentKey != null) payload.img_attachment_key = imgAttachmentKey
+    if (location != null) payload.location = location
     try {
       const response = await tasksApi.update(id, payload)
       const index = tasks.value.findIndex((t) => t.id === id)

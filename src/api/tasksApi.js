@@ -5,8 +5,15 @@ const tasksApi = {
     return apiClient.get('/tasks')
   },
 
-  create(title) {
-    return apiClient.post('/tasks', { title })
+  create(payload) {
+    const request = { title: payload.title }
+    if (payload.imgAttachmentKey != null) {
+      request.img_attachment_key = payload.imgAttachmentKey
+    }
+    if (payload.location != null) {
+      request.location = payload.location
+    }
+    return apiClient.post('/tasks', request)
   },
 
   update(id, data) {
