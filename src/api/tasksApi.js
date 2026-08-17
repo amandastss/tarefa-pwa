@@ -6,7 +6,7 @@ const tasksApi = {
   },
 
   create(payload) {
-    const request = { title: payload.title }
+    const request = payload
     if (payload.imgAttachmentKey != null) {
       request.img_attachment_key = payload.imgAttachmentKey
     }
